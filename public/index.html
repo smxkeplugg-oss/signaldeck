@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Signaldeck: GitHub Signals repo search</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>Signaldeck</h1>
+        <p class="tag">Search the GitHub Signals repo catalog</p>
+      </div>
+    </div>
+    <p class="total" id="total-line" aria-live="polite">Loading index...</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Search and filters">
+      <label class="field-label" for="q">Search words</label>
+      <div class="search-wrap">
+        <input id="q" name="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="audio, ffmpeg, agents, 3d..." aria-describedby="hint">
+        <button id="clear" type="button" class="clear" aria-label="Clear search">Clear</button>
+      </div>
+      <p class="hint" id="hint">Matches title, description, owner and repo. All words must match.</p>
+
+      <div class="row">
+        <label for="sort">Sort</label>
+        <select id="sort" name="sort">
+          <option value="name_asc">Name A to Z</option>
+          <option value="name_desc">Name Z to A</option>
+        </select>
+      </div>
+
+      <div id="cats" class="chips" role="group" aria-label="Filter by category"></div>
+    </section>
+
+    <section class="results" aria-label="Search results">
+      <div class="result-head">
+        <p id="summary" class="summary" aria-live="polite">Loading...</p>
+        <button id="top" type="button" class="top-btn">Top</button>
+      </div>
+      <ol id="list" class="list"></ol>
+      <nav class="pager" aria-label="Result pages">
+        <button id="prev" type="button">Prev</button>
+        <span id="page-label" class="page-label"></span>
+        <button id="next" type="button">Next</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://githubsignals.io/sitemap.xml" rel="noopener">githubsignals.io</a> repo pages. Links go to GitHub.</p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

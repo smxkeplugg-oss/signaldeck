@@ -1,0 +1,11 @@
+{
+  "name": "signaldeck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Searchable index of GitHub Signals repos",
+  "scripts": {
+    "start": "node server.mjs",
+    "ingest": "node scripts/ingest.mjs"
+  }
+}
