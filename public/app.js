@@ -12,6 +12,9 @@ const CATS = [
   ["other", "Other"],
 ];
 
+const API_BASE = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+  ? ""
+  : "https://signaldeck-api.smokemixlab.workers.dev";
 const state = { q: "", category: "all", sort: "name_asc", page: 1, limit: 50, total: 0, pages: 1 };
 const $ = (id) => document.getElementById(id);
 const input = $("q");
@@ -30,7 +33,7 @@ let controller = null;
 let debounceTimer = null;
 
 function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
 function renderCats() {
@@ -88,7 +91,7 @@ async function load() {
   });
   summary.textContent = "Loading...";
   try {
-    const res = await fetch(`/api/search?${params}`, { signal: controller.signal });
+    const res = await fetch(`${API_BASE}/api/search?${params}`, { signal: controller.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     state.total = data.total;
@@ -176,7 +179,7 @@ topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "inst
 async function boot() {
   readUrl();
   try {
-    const res = await fetch("/api/stats");
+    const res = await fetch(`${API_BASE}/api/stats`);
     const stats = await res.json();
     categoryCounts = { all: stats.total, ...stats.categories };
     totalLine.textContent = `${Number(stats.total).toLocaleString("en-US")} repos indexed`;
